@@ -1,0 +1,10 @@
+@media (max-width: 768px) {
+  .service-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .contact-item:hover {
+    transform: none;
+  }
+}

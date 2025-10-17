@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantenimiento PLUS - Handyman Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-yellow: #F9E75A;
+      --dark-blue: #0A1931;
+      --text-color: #FFFFFF;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--dark-blue);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header responsivo */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(10, 25, 49, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      height: 45px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: var(--primary-yellow);
+    }
+
+    nav a.active {
+      color: var(--primary-yellow);
+      font-weight: 600;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-yellow);
+      transition: var(--transition);
+    }
+
+    nav a.active::after,
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, #1a2a6c 100%);
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 90px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 10vw, 3.5rem);
+      margin-bottom: 1rem;
+      color: var(--primary-yellow);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: var(--text-color);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+      color: #e0e0e0;
+      font-weight: 300;
+    }
+
+    .cta-button {
+      background: var(--primary-yellow);
+      color: var(--dark-blue);
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(249, 231, 90, 0.3);
+      min-width: 200px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(249, 231, 90, 0.4);
+    }
+
+    .honest-badge {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Sección de Servicios */
+    #services {
+      padding: 8rem 5% 6rem;
+      background: linear-gradient(to bottom, var(--dark-blue), #0d2147);
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary-yellow);
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary-yellow);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      color: #e0e0e0;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 280px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      border-color: rgba(249, 231, 90, 0.3);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      color: var(--primary-yellow);
+      margin-bottom: 1rem;
+      background: rgba(249, 231, 90, 0.1);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1);
+      background: rgba(249, 231, 90, 0.2);
+    }
+
+    .service-card h3 {
+      color: var(--primary-yellow);
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      flex-grow: 1;
+      color: #e0e0e0;
+    }
+
+    .service-limitation {
+      font-size: 0.85rem;
+      color: #d3d3d3;
+      font-style: italic;
+      margin-top: 0.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.5rem;
+    }
+
+    /* Sección de Contacto */
+    #contact {
+      padding: 6rem 5%;
+      background: rgba(10, 25, 49, 0.95);
+      position: relative;
+      scroll-margin-top: 90px;
+    }
+
+    .contact h2 {
+      text-align: center;
+      color: var(--primary-yellow);
+      margin-bottom: 1.5rem;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      position: relative;
+    }
+
+    .contact h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary-yellow);
+      border-radius: 2px;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: #e0e0e0;
+      font-size: 1.1rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 1.1rem;
+      width: 100%;
+      padding: 1.2rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+      flex-wrap: wrap;
+    }
+
+    .contact-item:hover {
+      transform: translateX(5px);
+      border-color: var(--primary-yellow);
+    }
+
+    .contact-icon {
+      color: var(--primary-yellow);
+      font-size: 1.8rem;
+      background: rgba(249, 231, 90, 0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover .contact-icon {
+      background: rgba(249, 231, 90, 0.2);
+      transform: scale(1.1);
+    }
+
+    .honest-note {
+      max-width: 600px;
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border-left: 3px solid var(--primary-yellow);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 5%;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Efecto de desplazamiento suave */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: clamp(1.8rem, 10vw, 2.5rem);
+      }
+      
+      .hero p {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+      }
+      
+      nav ul {
+        gap: 1.2rem;
+      }
+      
+      nav a {
+        font-size: 0.95rem;
+      }
+      
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.8rem;
+      }
+      
+      .service-card {
+        min-height: 250px;
+        padding: 1.5rem;
+      }
+      
+      .service-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      
+      .contact-item:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding: 4rem 5% 6rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .contact h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header con logo y navegación -->
+  <header>
+    <div class="logo-container">
+      <!-- Reemplaza con tu imagen real -->
+      <img src="https://i.imgur.com/8Z5Z5Z5.png" alt="Mantenimiento PLUS Logo" class="logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#hero" class="active">Inicio</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section (Inicio) -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Mantenimiento PLUS</h1>
+      <p>"Cuidamos lo tuyo como si fuera nuestro"</p>
+      <p class="hero-subtitle">Servicios básicos de mantenimiento para tu hogar - Incluyendo pintura completa y mantenimiento de PCs</p>
+      <div class="honest-badge">Servicios prácticos que puedo realizar con mis herramientas</div>
+      <button class="cta-button">Solicita tu servicio</button>
+    </div>
+  </section>
+
+  <!-- Sección de Servicios -->
+  <section id="services">
+    <h2 class="section-title">Servicios Realistas</h2>
+    <p class="section-subtitle">Ofrezco soluciones prácticas para problemas comunes. Si tu necesidad requiere materiales especiales o trabajo especializado, te lo haré saber con honestidad.</p>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Pintura Completa</h3>
+        <p>Pintura completa de paredes en habitaciones pequeñas y medianas, incluyendo preparación básica, lijado y aplicación profesional.</p>
+        <p class="service-limitation">Trabajo en espacios residenciales - Habitaciones completas hasta 25m²</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">💻🖨️</div>
+        <h3>Mantenimiento de PCs e Impresoras</h3>
+        <p>Limpieza física de computadoras, reinstalación de sistemas operativos, actualización de drivers y solución de problemas básicos en PCs e impresoras.</p>
+        <p class="service-limitation">No realizo reparaciones de hardware avanzadas ni recuperación de datos especializada</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Reparaciones en Madera</h3>
+        <p>Ajuste de puertas y ventanas, reparación de muebles sueltos, y arreglo de pequeños daños en madera.</p>
+        <p class="service-limitation">No fabrico muebles ni realizo trabajos de carpintería compleja</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Electricidad Básica</h3>
+        <p>Cambio de enchufes, interruptores, lámparas y solución de problemas menores en circuitos.</p>
+        <p class="service-limitation">No instalo nuevos circuitos ni realizo trabajos que requieran permisos eléctricos</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">🚰</div>
+        <h3>Plomería Menor</h3>
+        <p>Solución de fugas pequeñas, cambio de sellos y juntas, y desatascado de drenajes simples.</p>
+        <p class="service-limitation">No instalo tuberías nuevas ni realizo trabajos que requieran licencias</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Mantenimiento General</h3>
+        <p>Ajuste de bisagras, reparación de cerraduras, instalación de repisas y montaje de muebles simples.</p>
+        <p class="service-limitation">Trabajos que requieren herramientas especializadas serán evaluados previamente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Contacto -->
+  <section id="contact">
+    <h2 class="section-title">Contacto</h2>
+    <p class="contact-subtitle">Para solicitar un servicio, contáctame directamente. Evaluaré tu necesidad y te diré si puedo ayudarte.</p>
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <p>Teléfono: 61675983</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <p>Correo: lcalzadafardales1983@gmail.com</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">👤</div>
+        <p>Contacto: Luis Ivan Calzada Fardales</p>
+      </div>
+    </div>
+    
+    <div class="honest-note">
+      <strong>Transparencia en cada servicio:</strong> Antes de comenzar cualquier trabajo, evaluaré tu necesidad y te informaré claramente si puedo resolverlo con mis herramientas y habilidades. Si requiere materiales especiales o un profesional certificado, te lo haré saber sin compromiso.
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2023 Mantenimiento PLUS. Servicios básicos de mantenimiento para tu hogar.</p>
+      <p>Honestidad y profesionalismo sin promesas vacías</p>
+    </div>
+  </footer>
+
+  <script>
+    // Asegurar que el enlace de inicio esté activo al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentSection = window.location.hash || '#hero';
+      updateActiveLink(currentSection);
+    });
+
+    // Función para actualizar el enlace activo
+    function updateActiveLink(targetId) {
+      // Remover la clase active de todos los enlaces
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Añadir la clase active al enlace correspondiente
+      const activeLink = document.querySelector(`nav a[href="${targetId}"]`);
+      if (activeLink) {
+        activeLink.classList.add('active');
+      }
+    }
+
+    // Efecto de scroll suave para todos los enlaces de ancla
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // Actualizar el enlace activo
+        updateActiveLink(this.getAttribute('href'));
+        
+        // Desplazarse a la sección
+        const targetId = this.getAttribute('href');
+        document.querySelector(targetId).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Efecto para el botón CTA
+    document.querySelector('.cta-button').addEventListener('click', () => {
+      updateActiveLink('#contact');
+      document.querySelector('#contact').scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+
+    // Añadir clase active al enlace correspondiente cuando se desplaza
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const scrollPosition = window.scrollY + 100; // Añadimos un offset para activar antes
+      
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          const sectionId = section.getAttribute('id');
+          updateActiveLink(`#${sectionId}`);
+          return;
+        }
+      }
+      
+      // Si estamos al inicio de la página
+      if (scrollPosition < sections[0].offsetTop) {
+        updateActiveLink('#hero');
+      }
+      
+      // Ajuste dinámico del header al hacer scroll
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.padding = '0.8rem 5%';
+        header.style.backdropFilter = 'blur(15px)';
+      } else {
+        header.style.padding = '1rem 5%';
+        header.style.backdropFilter = 'blur(10px)';
+      }
+    });
+  </script>
+</body>
+</html>
